@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HeadBop Ideas</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#0f172a;
+color:white;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+h1{
+text-align:center;
+color:#60a5fa;
+}
+
+.card{
+background:#1e293b;
+padding:20px;
+border-radius:15px;
+margin-bottom:20px;
+}
+
+input,textarea{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:10px;
+background:#334155;
+color:white;
+box-sizing:border-box;
+}
+
+button{
+padding:12px 20px;
+margin-top:10px;
+border:none;
+border-radius:10px;
+background:#3b82f6;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#2563eb;
+}
+
+.idea{
+background:#1e293b;
+padding:15px;
+border-radius:15px;
+margin-top:15px;
+}
+
+.meta{
+color:#94a3b8;
+font-size:14px;
+}
+
+.like{
+color:#ff4d6d;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💡 HeadBop Ideas</h1>
+
+<div class="card">
+<h2>Add an Idea</h2>
+
+<input id="username" placeholder="Username">
+
+<input id="title" placeholder="Idea Title">
+
+<textarea id="description" placeholder="Describe your idea"></textarea>
+
+<button onclick="addIdea()">Publish Idea</button>
+</div>
+
+<div class="card">
+<h2>🏆 Top Ideas</h2>
+<div id="topIdeas"></div>
+</div>
+
+<div id="ideas"></div>
+
+</div>
+
+<script>
+
+let ideas = [];
+
+function addIdea(){
+
+const username=document.getElementById('username').value;
+const title=document.getElementById('title').value;
+const description=document.getElementById('description').value;
+
+if(!username || !title || !description){
+alert('Please fill all fields');
+return;
+}
+
+ideas.unshift({
+id:Date.now(),
+username,
+title,
+description,
+date:new Date().toLocaleString(),
+likes:0
+});
+
+renderIdeas();
+}
+
+function likeIdea(id){
+
+const idea=ideas.find(i=>i.id===id);
+
+idea.likes++;
+
+renderIdeas();
+}
+
+function renderIdeas(){
+
+const container=document.getElementById('ideas');
+
+container.innerHTML='';
+
+ideas.forEach(idea=>{
+
+container.innerHTML+=`
+<div class="idea">
+<h3>${idea.title}</h3>
+<p>${idea.description}</p>
+
+<p class="meta">
+👤 ${idea.username}<br>
+📅 ${idea.date}
+</p>
+
+<p class="like">
+❤️ ${idea.likes} Likes
+</p>
+
+<button onclick="likeIdea(${idea.id})">Like</button>
+
